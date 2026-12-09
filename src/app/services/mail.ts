@@ -41,6 +41,78 @@ export class Mail {
                 status:5,
                 icon:5
             },
+            {
+                id:3,
+                subject:"Email 3",
+                from:"Jane Doe",
+                fromEmail:"janedoe@gmail.com",
+                message:"poipoi hello",
+                status:2,
+                icon:2
+            },
+            {
+                id:4,
+                subject:"Email 4",
+                from:"Jane Doe",
+                fromEmail:"janedoe@gmail.com",
+                message:"poipoi hello",
+                status:3,
+                icon:3
+            },
+            {
+                id:5,
+                subject:"Email 5",
+                from:"Jane Doe",
+                fromEmail:"janedoe@gmail.com",
+                message:"poipoi hello",
+                status:4,
+                icon:4
+            },
+            {
+                id:6,
+                subject:"Email 6",
+                from:"Jane Doe",
+                fromEmail:"janedoe@gmail.com",
+                message:"poipoi hello",
+                status:6,
+                icon:6
+            },
+            {
+                id:7,
+                subject:"Email 7",
+                from:"Jane Doe",
+                fromEmail:"janedoe@gmail.com",
+                message:"poipoi hello",
+                status:1,
+                icon:1
+            },
+            {
+                id:8,
+                subject:"Email 8",
+                from:"Jane Doe",
+                fromEmail:"janedoe@gmail.com",
+                message:"poipoi hello",
+                status:3,
+                icon:3
+            },
+            {
+                id:9,
+                subject:"Email 9",
+                from:"Jane Doe",
+                fromEmail:"janedoe@gmail.com",
+                message:"poipoi hello",
+                status:3,
+                icon:3
+            },
+            {
+                id:10,
+                subject:"Email 10",
+                from:"Jane Doe",
+                fromEmail:"janedoe@gmail.com",
+                message:"poipoi hello",
+                status:5,
+                icon:5
+            },
         ];
 
         return this.emailList;

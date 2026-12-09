@@ -1,3 +1,4 @@
+import type {OnInit, DoCheck} from '@angular/core';
 import { Component, inject, input } from '@angular/core';
 import { IonHeader, IonToolbar, IonButtons, IonMenuButton, IonTitle, IonContent, IonItemSliding, IonList, IonItemOptions, IonItemOption, IonIcon, IonItem, IonLabel } from '@ionic/angular';
 
@@ -9,7 +10,7 @@ import { Mail } from '../services/mail';
   styleUrls: ['./folder.page.scss'],
   imports: [IonLabel, IonItem, IonIcon, IonItemOption, IonItemOptions, IonList, IonItemSliding, IonHeader, IonToolbar, IonButtons, IonMenuButton, IonTitle, IonContent],
 })
-export class FolderPage {
+export class FolderPage implements OnInit,DoCheck {
   readonly folder = input.required<string>();
 
   private mailService = inject(Mail);
@@ -17,7 +18,7 @@ export class FolderPage {
   public iconList:string[] = [];
   public statusList:string[] = [];
   public emailList:any[] = [];
-
+  public filteredList:any[] =[];
 
   ngOnInit():void{
     this.iconList = this.mailService.loadIcons();
@@ -27,6 +28,15 @@ export class FolderPage {
 
     this.emailList = this.mailService.emailList;
     console.log(this.emailList);
+
+    console.log(this.folder());
+
+    this.filteredList = this.mailService.filterEmails(this.folder());
+    console.log(this.filteredList);
+  }
+  
+  ngDoCheck():void{
+    this.filteredList = this.mailService.filterEmails(this.folder());
   }
 
   setStatus(emailId:number, statusId:number):void{
