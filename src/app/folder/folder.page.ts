@@ -1,6 +1,7 @@
 import type {OnInit, DoCheck} from '@angular/core';
 import { Component, inject, input } from '@angular/core';
-import { IonHeader, IonToolbar, IonButtons, IonMenuButton, IonTitle, IonContent, IonItemSliding, IonList, IonItemOptions, IonItemOption, IonIcon, IonItem, IonLabel } from '@ionic/angular';
+import { Router } from '@angular/router';
+import { IonHeader, IonToolbar, IonButtons, IonMenuButton, IonTitle, IonContent, IonItemSliding, IonList, IonItemOptions, IonItemOption, IonIcon, IonItem, IonLabel, IonFab, IonFabButton } from '@ionic/angular';
 
 import { Mail } from '../services/mail';
 
@@ -8,12 +9,13 @@ import { Mail } from '../services/mail';
   selector: 'app-folder',
   templateUrl: './folder.page.html',
   styleUrls: ['./folder.page.scss'],
-  imports: [IonLabel, IonItem, IonIcon, IonItemOption, IonItemOptions, IonList, IonItemSliding, IonHeader, IonToolbar, IonButtons, IonMenuButton, IonTitle, IonContent],
+  imports: [IonFabButton, IonFab, IonLabel, IonItem, IonIcon, IonItemOption, IonItemOptions, IonList, IonItemSliding, IonHeader, IonToolbar, IonButtons, IonMenuButton, IonTitle, IonContent],
 })
 export class FolderPage implements OnInit,DoCheck {
   readonly folder = input.required<string>();
 
   private mailService = inject(Mail);
+  private router = inject(Router);
   
   public iconList:string[] = [];
   public statusList:string[] = [];
@@ -47,7 +49,9 @@ export class FolderPage implements OnInit,DoCheck {
     
   }
 
-
+  newMessage():void{
+    this.router.navigate(['/new-message']);
+  }
 
   
   

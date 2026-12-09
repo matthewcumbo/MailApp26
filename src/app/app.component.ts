@@ -17,6 +17,7 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
+  add,
   mailOutline,
   mailSharp,
   mailOpenOutline,
@@ -69,6 +70,7 @@ export class AppComponent {
   protected readonly labels = ['Family', 'Friends', 'Notes', 'Work', 'Travel', 'Reminders'];
   constructor() {
     addIcons({
+      add,
       mailOutline,
       mailSharp,
       mailOpenOutline,
